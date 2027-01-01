@@ -1,0 +1,31 @@
+:root { color-scheme: light dark; --bg: #fbfcfa; --ink: #17251f; --soft: #56665e; --line: #d5ddd8; --main: #0b6b4f; --on-main: #fff; --warn-bg: #fff1d6; --warn-ink: #5c3b00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111815; --ink: #e8efeb; --soft: #a3b3aa; --line: #2c3a33; --main: #62cfa5; --on-main: #08261b; --warn-bg: #3a2c10; --warn-ink: #ffdf9e; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 68rem; padding: 0 1.25rem; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+header { padding: 1.25rem 0; }
+.brand { color: var(--main); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+a { color: var(--main); }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: .4rem 0 1.5rem; text-wrap: balance; }
+h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
+section { margin-bottom: 2rem; }
+.intro { max-width: 36rem; padding-top: 2rem; }
+.source, footer { color: var(--soft); font-size: .92rem; }
+footer { border-top: 1px solid var(--line); padding: 1rem 0 2rem; margin-top: 2rem; }
+form { display: grid; gap: .7rem; margin: 1.5rem 0; }
+label { font-weight: 600; }
+input[type=file] { border: 1px solid var(--line); border-radius: 8px; padding: .7rem; width: 100%; font: inherit; }
+button { justify-self: start; border: 0; border-radius: 8px; padding: .75rem 1.2rem; background: var(--main); color: var(--on-main); font: inherit; font-weight: 600; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+.error, .rises { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: .9rem 1.1rem; }
+.rises ul { margin: 0; padding-left: 1.1rem; }
+.columns { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: var(--soft); font-size: .88rem; font-weight: 600; }
+th, td { padding: .6rem .6rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { display: block; height: 4px; margin-top: .35rem; border-radius: 2px; background: var(--main); }
+.due { list-style: none; margin: 0; padding: 0; }
+.due li { display: grid; grid-template-columns: 4rem 1fr auto; gap: .5rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.due time { color: var(--soft); }

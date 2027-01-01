@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Report | SubSpotter{% endblock %}
+{% block body %}
+<p class="source">{{ label }}: {{ count }} payments, {{ first.strftime('%d %b %Y') }} to {{ last.strftime('%d %b %Y') }}</p>
+{% if active %}
+<h1>{{ yearly|money }} a year on {{ active|length }} recurring payment{{ '' if active|length == 1 else 's' }}</h1>
+
+{% if rises %}
+<section class="rises">
+  <h2>Price rises</h2>
+  <ul>
+  {% for item in rises %}{% set old, new = item.price_rise %}
+    <li><strong>{{ item.name|title }}</strong> went from {{ old|money }} to {{ new|money }}, which adds {{ ((new - old) * item.rhythm.per_year)|money }} a year.</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<div class="columns">
+<section>
+  <h2>What you pay</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Payment</th><th>How often</th><th class="num">Each time</th><th class="num">Per year</th></tr></thead>
+    <tbody>
+    {% for item in active %}
+      <tr>
+        <td>{{ item.name|title }}<span class="bar" style="width: {{ (100 * item.yearly_pence / active[0].yearly_pence)|round(1) }}%"></span></td>
+        <td>{{ item.rhythm.name|capitalize }}</td>
+        <td class="num">{{ 'about ' if item.varies }}{{ item.expected_pence|money }}</td>
+        <td class="num">{{ item.yearly_pence|money }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Due in the next 30 days</h2>
+  <p class="source">Counted from the end of the statement. Total {{ due_total|money }}.</p>
+  <ol class="due">
+  {% for day, item in due %}
+    <li><time datetime="{{ day.isoformat() }}">{{ day.strftime('%d %b') }}</time><span>{{ item.name|title }}</span><span class="num">{{ item.expected_pence|money }}</span></li>
+  {% else %}<li>Nothing expected.</li>{% endfor %}
+  </ol>
+</section>
+</div>
+{% else %}
+<h1>No active recurring payments found</h1>
+<p>Most need at least three payments to show a pattern, so try a statement covering three months or more.</p>
+{% endif %}
+{% if stopped %}
+<section>
+  <h2>Looks stopped</h2>
+  <ul>{% for item in stopped %}<li>{{ item.name|title }}, last paid {{ item.payments[-1].day.strftime('%d %b %Y') }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+<p><a href="/">Check another statement</a></p>
+{% endblock %}

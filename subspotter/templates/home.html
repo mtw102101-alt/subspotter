@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="intro">
+  <h1>See what you're signed up to pay</h1>
+  <p>Upload a bank statement as a CSV. SubSpotter finds the payments that repeat, shows what they cost a year and lists what's due next.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form action="/report" method="post" enctype="multipart/form-data">
+    <label for="statement">Bank statement (CSV, up to 2 MB)</label>
+    <input id="statement" type="file" name="statement" accept=".csv,text/csv" required>
+    <button type="submit">Find my subscriptions</button>
+  </form>
+  <p><a href="/sample">Try it with a made-up statement</a></p>
+</section>
+{% endblock %}

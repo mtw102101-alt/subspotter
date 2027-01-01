@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+# Never commit real bank statements
+*.csv
+!subspotter/sample_statement.csv
